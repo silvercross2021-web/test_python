@@ -9,6 +9,21 @@
             "name": "Fall Classic",
             "date": "2020-10-22 13:30:00",
             "numberOfPlaces": "13"
+        },
+        {
+            "name": "Micro Event",
+            "date": "2025-10-01 09:00:00",
+            "numberOfPlaces": "1"
+        },
+        {
+            "name": "Small Meet",
+            "date": "2025-11-15 11:00:00",
+            "numberOfPlaces": "5"
+        },
+        {
+            "name": "Mega Tournament",
+            "date": "2026-06-20 09:00:00",
+            "numberOfPlaces": "50"
         }
     ]
 }

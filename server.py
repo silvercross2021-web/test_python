@@ -120,18 +120,14 @@ def purchasePlaces():
         return redirect(url_for('index'))
 
     # Si toutes les validations passent, appliquer les modifications
+    # Important: stocker les valeurs sous forme de chaînes (cohérence avec JSON d'origine)
     try:
-        competition['numberOfPlaces'] = available_places - placesRequired
-        club['points'] = club_points - placesRequired
+        new_available = available_places - placesRequired
+        new_club_points = club_points - placesRequired
+        competition['numberOfPlaces'] = str(new_available)
+        club['points'] = str(new_club_points)
     except Exception:
         flash('Impossible de mettre à jour la réservation.')
-        return redirect(url_for('index'))
-
-    # Étape 5: Mettre à jour le nombre de places restantes en protégeant contre les erreurs
-    try:
-        competition['numberOfPlaces'] = int(competition.get('numberOfPlaces', 0)) - placesRequired
-    except Exception:
-        flash('Impossible de mettre à jour le nombre de places.')
         return redirect(url_for('index'))
 
     # Étape 6: Succès
